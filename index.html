@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Bhai 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Poppins:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1a;--cy:#3de6ff;--gold:#ffc857;--pink:#ff4d8d;--tx:#eaf1ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Poppins,system-ui,sans-serif;overflow-x:hidden;line-height:1.7}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(61,230,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(61,230,255,.06) 1px,transparent 1px);background-size:44px 44px;animation:grid 8s linear infinite;z-index:0;pointer-events:none}
+@keyframes grid{to{background-position:44px 44px}}
+canvas#fx{position:fixed;inset:0;z-index:1;pointer-events:none}
+section{position:relative;z-index:2}
+
+/* boot screen */
+#boot{position:fixed;inset:0;z-index:50;background:#03050d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:opacity .9s,visibility .9s}
+#boot.gone{opacity:0;visibility:hidden}
+#term{font-family:ui-monospace,Menlo,monospace;color:var(--cy);font-size:clamp(.8rem,3.4vw,1rem);min-height:9.5em;width:min(92vw,460px);white-space:pre-wrap}
+#open{margin-top:28px;padding:16px 34px;border:2px solid var(--gold);background:transparent;color:var(--gold);font:900 1rem Unbounded,sans-serif;border-radius:50px;cursor:pointer;opacity:0;pointer-events:none;transition:.4s;animation:pulse 1.6s infinite}
+#open.show{opacity:1;pointer-events:auto}
+#open:hover{background:var(--gold);color:#000}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,200,87,.6)}50%{box-shadow:0 0 0 16px rgba(255,200,87,0)}}
+
+/* hero */
+#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.cake{font-size:clamp(4rem,16vw,7rem);animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,200,87,.6))}
+@keyframes bob{50%{transform:translateY(-16px) rotate(4deg)}}
+h1{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(2rem,9vw,5.2rem);line-height:1.1;margin:10px 0}
+h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(12deg) scale(.5);background:linear-gradient(120deg,var(--cy),var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.go h1 span{animation:pop .8s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.sub{font-family:Caveat,cursive;font-size:clamp(1.6rem,6vw,2.6rem);color:var(--gold);opacity:0;transition:opacity 1s 2.2s}
+.go .sub{opacity:1}
+.hint{position:absolute;bottom:22px;font-size:.85rem;opacity:.6;animation:bob 2s infinite}
+
+/* letter */
+#letter{max-width:720px;margin:0 auto;padding:60px 20px}
+.card{background:rgba(14,22,48,.72);backdrop-filter:blur(8px);border:1px solid rgba(61,230,255,.25);border-radius:22px;padding:26px 24px;margin:0 0 30px;box-shadow:0 0 40px rgba(61,230,255,.08);opacity:0;transform:translateX(-60px) rotate(-1.5deg);transition:all .9s cubic-bezier(.2,.9,.3,1)}
+.card:nth-child(even){transform:translateX(60px) rotate(1.5deg);border-color:rgba(255,200,87,.3)}
+.card.in{opacity:1;transform:none}
+.card p{font-size:clamp(1rem,3.8vw,1.15rem)}
+.card em{font-style:normal;color:var(--gold)}
+.big{font-family:Unbounded,sans-serif;font-size:clamp(1.3rem,5.5vw,2rem);text-align:center;color:var(--cy)}
+
+/* gallery */
+#gallery{padding:50px 20px;text-align:center}
+#gallery h2{font-family:Unbounded,sans-serif;font-size:clamp(1.4rem,6vw,2.4rem);margin-bottom:34px}
+.photos{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;max-width:1000px;margin:auto}
+.ph{width:min(78vw,280px);aspect-ratio:3/4;border-radius:18px;padding:8px;background:#fff;transform:rotate(var(--r));transition:transform .4s;box-shadow:0 20px 50px rgba(0,0,0,.5);position:relative}
+.ph:hover{transform:rotate(0) scale(1.06)}
+.ph div{width:100%;height:100%;border-radius:12px;background:linear-gradient(135deg,#1a2a5c,#ff4d8d55),#111 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;padding:12px}
+.ph.has div span{display:none}
+
+/* finale */
+#end{min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+#end h2{font-family:Unbounded,sans-serif;font-size:clamp(1.8rem,8vw,4rem);background:linear-gradient(120deg,var(--cy),var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+#boom{margin-top:30px;padding:16px 30px;border:0;border-radius:50px;background:linear-gradient(120deg,var(--pink),var(--gold));font:900 1rem Unbounded,sans-serif;color:#000;cursor:pointer}
+#boom:active{transform:scale(.94)}
+.float{position:fixed;bottom:-40px;z-index:1;font-size:1.6rem;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+
+/* ---- boot v2 ---- */
+#boot::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(61,230,255,.05) 0 2px,transparent 2px 4px);pointer-events:none}
+#boot::before{content:"";position:absolute;left:0;right:0;height:120px;background:linear-gradient(transparent,rgba(61,230,255,.18),transparent);animation:scan 3s linear infinite;pointer-events:none}
+@keyframes scan{from{top:-120px}to{top:100%}}
+#bot{filter:drop-shadow(0 0 22px rgba(61,230,255,.7));animation:hov 3s ease-in-out infinite}
+@keyframes hov{50%{transform:translateY(-12px)}}
+.eye{transform-box:fill-box;transform-origin:center;transform:scaleY(.06);transition:transform .3s}
+#bot.awake .eye{animation:blink 4s infinite;transform:scaleY(1)}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.06)}}
+#eyes{transition:transform .12s}
+#ant{animation:ab 1s infinite}@keyframes ab{50%{opacity:.2}}
+.m{transform-box:fill-box;transform-origin:center;transform:scaleY(.2)}
+#bot.awake .m{animation:talk .5s ease-in-out infinite alternate}
+.m:nth-child(2){animation-delay:.1s!important}.m:nth-child(3){animation-delay:.2s!important}.m:nth-child(4){animation-delay:.3s!important}.m:nth-child(5){animation-delay:.15s!important}
+@keyframes talk{to{transform:scaleY(1.6)}}
+#gl{font:900 clamp(1.6rem,8vw,2.6rem) Unbounded,sans-serif;margin:14px 0 6px;position:relative;color:#fff;letter-spacing:.04em}
+#gl::before,#gl::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;text-align:center}
+#gl::before{color:var(--pink);animation:g1 2.2s infinite steps(1)}
+#gl::after{color:var(--cy);animation:g2 2.2s infinite steps(1)}
+@keyframes g1{0%,88%,100%{transform:none;clip-path:inset(0 0 100% 0)}90%{transform:translate(-4px,2px);clip-path:inset(10% 0 55% 0)}94%{transform:translate(5px,-2px);clip-path:inset(60% 0 10% 0)}}
+@keyframes g2{0%,88%,100%{transform:none;clip-path:inset(0 0 100% 0)}91%{transform:translate(4px,-2px);clip-path:inset(40% 0 30% 0)}95%{transform:translate(-5px,2px);clip-path:inset(5% 0 70% 0)}}
+#barw{width:min(92vw,460px);height:8px;border-radius:8px;background:#0d1636;margin-top:6px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gold),var(--pink));transition:width .5s}
+#cd{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;font:900 min(45vw,16rem) Unbounded,sans-serif;color:var(--gold);pointer-events:none;text-shadow:0 0 60px var(--pink)}
+#cd b{animation:cdp .9s ease-in forwards}
+@keyframes cdp{from{transform:scale(.2) rotate(-25deg);opacity:0}30%{opacity:1}to{transform:scale(2.4) rotate(10deg);opacity:0}}
+#flash{position:fixed;inset:0;background:#fff;z-index:70;opacity:0;pointer-events:none}
+#flash.on{animation:fl 1.1s ease-out}@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.shake{animation:sh .5s}@keyframes sh{20%{transform:translate(-10px,6px)}40%{transform:translate(10px,-6px)}60%{transform:translate(-6px,-6px)}80%{transform:translate(6px,6px)}}
+.wave{position:fixed;left:50%;top:50%;width:20px;height:20px;border:4px solid var(--cy);border-radius:50%;z-index:65;pointer-events:none;transform:translate(-50%,-50%);animation:wv 1.3s ease-out forwards}
+@keyframes wv{to{width:260vmax;height:260vmax;opacity:0;border-width:1px}}
+/* ---- hero v2 ---- */
+h1{animation:hue 7s linear infinite}@keyframes hue{to{filter:hue-rotate(360deg)}}
+#stage{perspective:900px}
+.orbit{position:relative;width:min(72vw,300px);aspect-ratio:1;display:grid;place-items:center;transform-style:preserve-3d;transition:transform .15s}
+.orbit .cake{position:relative;z-index:2;transform:translateZ(60px)}
+.orbit i{position:absolute;inset:0;animation:spin 12s linear infinite;animation-delay:calc(var(--k)*-2s)}
+.orbit i b{position:absolute;top:-6px;left:50%;margin-left:-.9rem;font-style:normal;font-size:1.8rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rg{position:absolute;inset:0;border:2px dashed rgba(61,230,255,.5);border-radius:50%;animation:spin 18s linear infinite reverse}
+.rg2{inset:12%;border-color:rgba(255,200,87,.5);animation-duration:10s}
+.rg3{inset:-14%;border:1px solid rgba(255,77,141,.4);animation:rp 2.4s ease-out infinite}
+@keyframes rp{from{transform:scale(.7);opacity:1}to{transform:scale(1.15);opacity:0}}
+.stats{display:flex;gap:22px;margin-top:18px;opacity:0;transform:translateY(30px);transition:all 1s 3s}
+.go .stats{opacity:1;transform:none}
+.stats div{text-align:center;font-size:.8rem}
+.stats b{display:block;font:900 clamp(1.6rem,7vw,2.4rem) Unbounded,sans-serif;color:var(--cy)}
+
+.card{position:relative;overflow:hidden;animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 30px rgba(61,230,255,.15)}to{box-shadow:0 0 50px rgba(255,77,141,.25)}}
+.card::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-20deg)}
+.card.in::after{animation:sweep 1.4s .3s ease-out forwards}
+@keyframes sweep{to{left:140%}}
+.w{display:inline-block;opacity:0;transform:translateY(16px) scale(.7);filter:blur(7px);transition:all .6s cubic-bezier(.2,1.4,.4,1)}
+.card.in .w{opacity:1;transform:none;filter:none}
+.card em .w{text-shadow:0 0 14px rgba(255,200,87,.7)}
+#bond{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 14px;overflow:hidden}
+.bl{font:900 clamp(1.7rem,9.5vw,4.6rem)/1.15 Unbounded,sans-serif;letter-spacing:.02em}
+.bl span{display:inline-block;opacity:0;transform:translateY(-140px) rotate(-30deg)}
+#bond.in .bl span{animation:drop .8s cubic-bezier(.3,1.6,.5,1) forwards,wave 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.07s),calc(1.6s + var(--i)*.1s)}
+.b2{margin-top:6px;background:linear-gradient(120deg,var(--cy),var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 6s linear infinite}
+@keyframes drop{to{opacity:1;transform:none}}
+@keyframes wave{50%{transform:translateY(-9px)}}
+#net{width:min(94vw,520px);margin-top:30px;overflow:visible}
+#pth{stroke-dasharray:340;stroke-dashoffset:340}
+#bond.in #pth{animation:dr 2s 1.2s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.nd{animation:np 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 8px currentColor)}
+@keyframes np{50%{transform:scale(1.35)}}
+.ht{opacity:0;transform-box:fill-box;transform-origin:center}
+#bond.in .ht{animation:hp 1.2s 3s forwards,np 1s 4.2s infinite}
+@keyframes hp{0%{opacity:0;transform:scale(0)}70%{transform:scale(1.6)}100%{opacity:1;transform:scale(1)}}
+.cap{font-family:Caveat,cursive;font-size:clamp(1.5rem,6vw,2.3rem);color:var(--gold);margin-top:14px;opacity:0;transition:opacity 1s 3.4s}
+#bond.in .cap{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<div id="boot">
+  <svg id="bot" viewBox="0 0 200 200" width="170" aria-hidden="true">
+    <line x1="100" y1="22" x2="100" y2="48" stroke="#3de6ff" stroke-width="4"/>
+    <circle id="ant" cx="100" cy="16" r="8" fill="#ff4d8d"/>
+    <rect x="30" y="48" width="140" height="115" rx="32" fill="#0d1636" stroke="#3de6ff" stroke-width="4"/>
+    <rect x="14" y="85" width="12" height="40" rx="6" fill="#3de6ff"/><rect x="174" y="85" width="12" height="40" rx="6" fill="#3de6ff"/>
+    <g id="eyes"><rect class="eye" x="55" y="80" width="30" height="34" rx="14" fill="#3de6ff"/><rect class="eye" x="115" y="80" width="30" height="34" rx="14" fill="#3de6ff"/></g>
+    <g fill="#ffc857"><rect class="m" x="62" y="132" width="10" height="14" rx="3"/><rect class="m" x="78" y="132" width="10" height="14" rx="3"/><rect class="m" x="94" y="132" width="10" height="14" rx="3"/><rect class="m" x="110" y="132" width="10" height="14" rx="3"/><rect class="m" x="126" y="132" width="10" height="14" rx="3"/></g>
+  </svg>
+  <div id="gl" data-t="BHAI.EXE">BHAI.EXE</div>
+  <pre id="term"></pre>
+  <div id="barw"><div id="bar"></div></div>
+  <button id="open">SURPRISE KHOLO 🎁</button>
+</div>
+<div id="cd"><b></b></div><div id="flash"></div>
+
+<section id="hero">
+  <div id="stage"><div class="orbit" id="orb">
+    <span class="rg"></span><span class="rg rg2"></span><span class="rg rg3"></span>
+    <i style="--k:0"><b>🎈</b></i><i style="--k:1"><b>⚙️</b></i><i style="--k:2"><b>🤖</b></i><i style="--k:3"><b>❤️</b></i><i style="--k:4"><b>🎉</b></i><i style="--k:5"><b>✨</b></i>
+    <div class="cake">🎂</div></div></div>
+  <h1 id="title"></h1>
+  <div class="sub">mere bhaiii! ❤️🥳</div>
+  <div class="stats"><div><b id="n1">0</b>din ka saath</div><div><b id="n2">0</b>saal ki dosti</div><div><b>∞</b>yaadein</div></div>
+  <div class="hint">neeche scroll karo ⬇</div>
+</section>
+
+<section id="letter">
+  <div class="card"><p class="big">Happiest Birthday Sayan! ❤️🎂🥳</p></div>
+  <div class="card"><p>Can’t believe it’s already been <em>2 years</em> since we first met. Us din toh hum ek dusre ko jaante bhi nahi the, but look at us today! 🥹❤️ From strangers to friends, and then becoming each other’s <em>banning partner, crime partner</em> and brothers by bond. 😂🤝</p></div>
+  <div class="card"><p>Tu mere liye sirf ek dost nahi, balki ek bohot hi special insaan hai. Har situation mein, chahe sukh ho ya dukh, tune mera saath diya, mujhe support kiya aur kabhi akela feel nahi hone diya. ❤️🫂 Shayad main har baar express nahi kar pata, but I genuinely appreciate everything you’ve done for me. 🥹</p></div>
+  <div class="card"><p>I wish you endless happiness, success and everything you’ve ever dreamed of. 🌍✨ Hamesha khush rehna, safe rehna aur life mein bohot aage jaana. ❤️ Kabhi apne aap ko akela mat samajhna, bhai, because you’ll always have my <em>respect and support</em>. 🤜🤛</p></div>
+  <div class="card"><p>Thank you for being such an important part of my life. Here’s to more memories, more madness, more adventures and countless years of brotherhood!❤️ -Asmit</p></div>
+</section>
+
+<section id="bond">
+  <div class="bl" id="b1"></div>
+  <div class="bl b2" id="b2"></div>
+  <svg id="net" viewBox="0 0 400 110" aria-hidden="true">
+    <path id="pth" d="M70 70 Q200 -20 330 70" fill="none" stroke="url(#gr)" stroke-width="3" stroke-linecap="round"/>
+    <defs><linearGradient id="gr"><stop offset="0" stop-color="#3de6ff"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs>
+    <circle class="nd" cx="50" cy="70" r="16" fill="#3de6ff"/><circle class="nd" cx="350" cy="70" r="16" fill="#ff4d8d" style="animation-delay:.6s"/>
+    <circle r="5" fill="#ffc857"><animateMotion dur="2.4s" repeatCount="indefinite" path="M70 70 Q200 -20 330 70"/></circle>
+    <text class="ht" x="200" y="38" text-anchor="middle" font-size="30">❤️</text>
+    <text x="50" y="108" text-anchor="middle" fill="#eaf1ff" font-size="12">tu</text><text x="350" y="108" text-anchor="middle" fill="#eaf1ff" font-size="12">main</text>
+  </svg>
+  <p class="cap">Online mile the, aur aaj dil se jud gaye. 🌐❤️</p>
+</section>
+
+<section id="end">
+  <h2>Once again,<br>Happiest Birthday,<br>mere bhai! 🫂❤️</h2>
+  <button id="boom">Dhamaka karo 🎆</button>
+</section>
+
+<script>
+const $=s=>document.querySelector(s);
+const cv=$('#fx'),cx=cv.getContext('2d');
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+const cols=['#3de6ff','#ffc857','#ff4d8d','#8affc1','#fff'];
+let ps=[];
+function burst(x,y,n=70){
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,s=2+Math.random()*6;
+    ps.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%5],r:2+Math.random()*3})}
+}
+function conf(){
+  for(let i=0;i<90;i++)ps.push({x:Math.random()*cv.width,y:-20,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,l:1.6,c:cols[i%5],r:3+Math.random()*4,g:0.02,sq:1});
+}
+(function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  ps=ps.filter(p=>p.l>0);
+  for(const p of ps){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=p.g??.08;p.vx*=.99;p.l-=.012;
+    cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;
+    p.sq?cx.fillRect(p.x,p.y,p.r*1.6,p.r):(cx.beginPath(),cx.arc(p.x,p.y,p.r,0,6.283),cx.fill());
+  }
+  requestAnimationFrame(loop);
+})();
+
+// title letters
+const words=['Happy','Birthday','Bhai!'];
+$('#title').innerHTML=words.map((w,wi)=>'<span style="display:inline-block;opacity:1;background:none;color:inherit;transform:none;animation:none">'+[...w].map((ch,i)=>`<span style="animation-delay:${(wi*5+i)*.07}s">${ch}</span>`).join('')+'</span>').join('<br>');
+
+// boot terminal
+const lines=['> BOOTING birthday.exe ...','> loading friendship_2yrs ... OK','> scanning bhai.dna ... LEGEND FOUND','> brotherhood level: MAX ❤️','> surprise ready.'];
+let li=0,ci=0;const term=$('#term');
+setTimeout(()=>$('#bot').classList.add('awake'),700);
+setTimeout(function type(){
+  if(li>=lines.length){$('#bar').style.width='100%';$('#open').classList.add('show');return}
+  term.textContent+=lines[li][ci++]||'';
+  if(ci>=lines[li].length){term.textContent+='\n';li++;ci=0;$('#bar').style.width=(li/lines.length*100)+'%';setTimeout(type,260)}else setTimeout(type,28);
+},1500);
+
+function floaters(){
+  const e=['🎈','❤️','🎉','🤖','⚙️','✨','🎂','🤝'];
+  setInterval(()=>{
+    const f=document.createElement('div');f.className='float';
+    f.textContent=e[Math.random()*e.length|0];
+    f.style.left=Math.random()*100+'vw';f.style.animationDuration=(6+Math.random()*6)+'s';
+    document.body.appendChild(f);setTimeout(()=>f.remove(),12500);
+  },900);
+}
+
+addEventListener('pointermove',e=>{
+  const x=(e.clientX/innerWidth-.5)*2,y=(e.clientY/innerHeight-.5)*2;
+  $('#eyes').style.transform=`translate(${x*7}px,${y*5}px)`;
+  const o=$('#orb');if(o)o.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg)`;
+  if(document.body.classList.contains('go')&&Math.random()<.6)ps.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,l:.6,c:cols[Math.random()*5|0],r:2});
+});
+function count(el,to,d){const t0=performance.now();(function f(t){const p=Math.min((t-t0)/d,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+$('#open').onclick=()=>{
+  $('#open').style.display='none';
+  const cd=$('#cd');cd.style.display='flex';
+  let n=3;
+  (function tick(){
+    if(n===0){
+      $('#flash').classList.add('on');
+      $('.wave')||[0,.15,.3].forEach(d=>{const w=document.createElement('div');w.className='wave';w.style.animationDelay=d+'s';document.body.appendChild(w);setTimeout(()=>w.remove(),1800)});
+      document.body.classList.add('shake','go');setTimeout(()=>document.body.classList.remove('shake'),600);
+      $('#boot').classList.add('gone');cd.style.display='none';
+      $('#hero').classList.add('go');
+      let k=0;const t=setInterval(()=>{burst(Math.random()*cv.width,Math.random()*cv.height*.6,90);if(++k>9)clearInterval(t)},300);
+      conf();floaters();count($('#n1'),730,2800);count($('#n2'),2,1800);
+      return;
+    }
+    cd.innerHTML='<b>'+n+'</b>';n--;setTimeout(tick,900);
+  })();
+};
+$('#boom').onclick=()=>{
+  for(let i=0;i<6;i++)setTimeout(()=>burst(Math.random()*cv.width,Math.random()*cv.height*.7,100),i*180);
+  conf();
+};
+
+
+
+function wrap(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const x=document.createElement('span');x.className='w';x.textContent=t;f.append(x)});c.replaceWith(f)}else wrap(c)})}
+document.querySelectorAll('.card p').forEach(p=>{wrap(p);p.querySelectorAll('.w').forEach((w,i)=>w.style.transitionDelay=(.4+i*.05)+'s')});
+function kin(id,t){let i=0;$(id).innerHTML=[...t].map(ch=>`<span style="--i:${i++}">${ch===' '?'\u00a0':ch}</span>`).join('')}
+kin('#b1','NOT BY BLOOD');kin('#b2','BUT BY BOND');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);
+ [0,.8,1.6,2.4,3.2].forEach(d=>setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.7,90),d*1000))}}),{threshold:.45}).observe($('#bond'));
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)burst(innerWidth/2,innerHeight/2,120)}),{threshold:.6});
+io2.observe($('#end'));
+</script>
+</body>
+</html>
